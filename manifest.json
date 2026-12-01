@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "KickFlow",
+  "version": "1.0.0",
+  "description": "Modular HLS VOD player for Kick with automatic progress resume, network recovery, and zero-reload resize.",
+  "icons": {
+    "16": "assets/icon.png",
+    "48": "assets/icon.png",
+    "128": "assets/icon.png"
+  },
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://kick.com/*",
+    "https://*.kick.com/*",
+    "https://*.live-video.net/*",
+    "https://*.cloudfront.net/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "KickFlow",
+    "default_icon": {
+      "16": "assets/icon.png",
+      "48": "assets/icon.png",
+      "128": "assets/icon.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/icon.png"
+      ],
+      "matches": [
+        "https://kick.com/*",
+        "https://*.kick.com/*"
+      ]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://kick.com/*",
+        "https://*.kick.com/*"
+      ],
+      "js": [
+        "vendor/hls.min.js",
+        "src/constants.js",
+        "src/utils.js",
+        "src/storage.js",
+        "src/stream-resolver.js",
+        "src/player-ui.js",
+        "src/main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

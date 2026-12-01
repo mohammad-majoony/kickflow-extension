@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KickFlow</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0b0e0f;
+      color: #f3f4f6;
+      width: 320px;
+      margin: 0;
+      padding: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1f2937;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand img {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+    }
+    .title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #53fc18;
+      margin: 0;
+    }
+    .toggle-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+    .toggle-btn.on {
+      background: #53fc18;
+      color: #0b0e0f;
+    }
+    .toggle-btn.off {
+      background: #374151;
+      color: #9ca3af;
+    }
+    .card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #9ca3af;
+      margin-bottom: 6px;
+    }
+    .vod-info {
+      font-size: 12px;
+      color: #e5e7eb;
+      word-break: break-all;
+      line-height: 1.4;
+    }
+    .highlight {
+      color: #53fc18;
+      font-weight: 600;
+    }
+    .footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .clear-btn {
+      background: transparent;
+      border: 1px solid #374151;
+      color: #9ca3af;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .clear-btn:hover {
+      border-color: #ef4444;
+      color: #ef4444;
+    }
+    .status-text {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <img src="../assets/icon.png" alt="KickFlow" />
+      <h1 class="title">KickFlow</h1>
+    </div>
+    <button id="powerBtn" class="toggle-btn on">ON</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Current VOD Progress</div>
+    <div id="vodStatus" class="vod-info">Checking active tab...</div>
+  </div>
+
+  <div class="footer-actions">
+    <span id="savedCount" class="status-text">Saved VODs: 0</span>
+    <button id="clearHistoryBtn" class="clear-btn">Clear Saved History</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
